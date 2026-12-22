@@ -6,7 +6,7 @@
  * - クロスオリジン（本文ミラー raw.githubusercontent.com 等）: 素通し
  *   （本文キャッシュはアプリ側 Cache Storage "aozora-texts-v1" が担当）
  */
-const CACHE_NAME = "aozora-reader-v3";
+const CACHE_NAME = "aozora-reader-v4";
 const TEXT_CACHE_NAME = "aozora-texts-v1"; // アプリ側の本文キャッシュ（削除しない）
 const ASSETS = [
   "./",

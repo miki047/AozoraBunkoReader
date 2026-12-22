@@ -82,7 +82,9 @@ const els = {
   fontSizeLabel: document.getElementById("font-size-label"),
   readerFavBtn: document.getElementById("reader-fav-btn"),
   bookmarkBtn: document.getElementById("bookmark-btn"),
-  jumpBookmarkBtn: document.getElementById("jump-bookmark-btn")
+  jumpBookmarkBtn: document.getElementById("jump-bookmark-btn"),
+  readerToolbar: document.getElementById("reader-toolbar"),
+  toolbarFab: document.getElementById("toolbar-fab")
 };
 
 function loadJson(key, fallback) {
@@ -985,6 +987,20 @@ els.jumpBookmarkBtn.addEventListener("click", () => {
   }
 });
 
+/* 読書中はツールバーを固定せず、右下のAaボタンで開閉する */
+function setToolbarOpen(open) {
+  els.readerToolbar.classList.toggle("toolbar-open", open);
+  els.toolbarFab.setAttribute("aria-expanded", open ? "true" : "false");
+  els.toolbarFab.setAttribute("aria-label", open ? "読書設定を閉じる" : "読書設定を開く");
+}
+els.toolbarFab.addEventListener("click", () => {
+  setToolbarOpen(!els.readerToolbar.classList.contains("toolbar-open"));
+});
+els.readerBody.addEventListener("click", (e) => {
+  if (e.target.closest("a, button")) return;
+  if (els.readerToolbar.classList.contains("toolbar-open")) setToolbarOpen(false);
+});
+
 function readerMetaText(work) {
   const parts = [];
   if (work.ortho) parts.push(work.ortho);
@@ -1169,6 +1185,8 @@ function showView(view) {
   els.favView.classList.toggle("hidden", view !== "fav");
   els.readerView.classList.toggle("hidden", view !== "reader");
   els.backBtn.classList.toggle("hidden", view === "search");
+  els.toolbarFab.classList.toggle("hidden", view !== "reader");
+  setToolbarOpen(false);
   if (view === "search") {
     els.headerHeading.textContent = "青空リーダー";
     els.headerSub.textContent = "青空文庫・全作品検索";

@@ -164,12 +164,33 @@ html[data-theme="dark"] .primary-btn { color: #10131a; }
 .list-footer a { color: var(--accent); }
 
 /* リーダー */
+/* ツールバーは固定しない（スクロールで流れる）。読書中は右下のAaボタンから開く */
 .reader-toolbar {
-  position: sticky; top: calc(65px + env(safe-area-inset-top)); z-index: 15;
   display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   padding: 8px; margin-bottom: 8px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
   box-shadow: var(--shadow);
+}
+.reader-toolbar.toolbar-open {
+  position: fixed; z-index: 25;
+  top: calc(73px + env(safe-area-inset-top)); left: 16px; right: 16px;
+  max-width: 648px; margin: 0 auto;
+}
+.toolbar-fab {
+  position: fixed; z-index: 26;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 17px; font-weight: 600; cursor: pointer;
+  box-shadow: var(--shadow); opacity: 0.92;
+}
+.toolbar-fab:active { background: var(--accent-soft); }
+@media (max-width: 480px) {
+  .reader-toolbar { flex-wrap: nowrap; }
+  .toolbar-group { gap: 4px; flex-wrap: nowrap; }
+  .tool-btn { min-width: 40px; padding: 8px 9px; font-size: 13.5px; white-space: nowrap; }
+  .font-size-label { min-width: 36px; font-size: 12px; }
 }
 .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tool-btn {
