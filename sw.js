@@ -1,6 +1,6 @@
 "use strict";
 /* 試作PWA: アプリ本体をキャッシュしてオフラインでも開けるようにする */
-const CACHE_NAME = "aozora-reader-prototype-v1";
+const CACHE_NAME = "aozora-reader-prototype-v2";
 const ASSETS = [
   "./",
   "./index.html",
