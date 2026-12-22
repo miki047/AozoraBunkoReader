@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f3ea">
-<meta name="description" content="青空文庫の作品をスマホで横書きで読む試作リーダー">
-<title>青空リーダー（試作）</title>
+<meta name="description" content="青空文庫の全作品を検索してスマホで横書きで読むリーダー">
+<title>青空リーダー</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon.svg">
@@ -15,27 +15,89 @@
 <div id="progress-bar" aria-hidden="true"></div>
 
 <header class="app-header">
-  <button id="back-btn" class="icon-btn hidden" type="button" aria-label="作品一覧へ戻る">←</button>
+  <button id="back-btn" class="icon-btn hidden" type="button" aria-label="検索画面へ戻る">←</button>
   <div class="header-title">
     <h1 id="header-heading">青空リーダー</h1>
-    <p id="header-sub">青空文庫・スマホ用試作</p>
+    <p id="header-sub">青空文庫・全作品検索</p>
   </div>
-  <button id="theme-btn" class="icon-btn" type="button" aria-label="ダークモード切替">🌙</button>
+  <button id="fav-btn" class="icon-btn fav-header-btn" type="button" aria-label="お気に入り一覧">
+    <span id="fav-btn-star" aria-hidden="true">☆</span>
+    <span id="fav-btn-badge" class="fav-badge hidden" aria-hidden="true"></span>
+  </button>
 </header>
 
 <main>
-  <!-- 作品一覧 -->
-  <section id="list-view">
-    <div class="search-box">
-      <label class="visually-hidden" for="search-input">タイトル・著者で検索</label>
-      <input id="search-input" type="search" placeholder="タイトル・著者で検索" autocomplete="off">
+  <!-- 検索（トップ） -->
+  <section id="search-view">
+    <form id="search-form" class="search-form" aria-label="作品検索">
+      <div class="search-field">
+        <label for="title-input">書籍名</label>
+        <input id="title-input" type="search" placeholder="例：こころ、銀河鉄道" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="search-field">
+        <label for="author-input">著者名</label>
+        <input id="author-input" type="search" placeholder="例：夏目漱石、みやざわけんじ" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="search-field">
+        <label for="chars-preset">文字数</label>
+        <select id="chars-preset">
+          <option value="">指定なし</option>
+          <option value="0-5000">〜5千字</option>
+          <option value="5000-20000">5千〜2万字</option>
+          <option value="20000-50000">2万〜5万字</option>
+          <option value="50000-100000">5万〜10万字</option>
+          <option value="100000-">10万字〜</option>
+          <option value="custom" hidden>カスタム</option>
+        </select>
+      </div>
+      <div class="chars-range">
+        <div class="search-field">
+          <label for="chars-min">下限（字）</label>
+          <input id="chars-min" type="number" inputmode="numeric" min="0" step="1000" placeholder="下限">
+        </div>
+        <span class="chars-range-sep" aria-hidden="true">〜</span>
+        <div class="search-field">
+          <label for="chars-max">上限（字）</label>
+          <input id="chars-max" type="number" inputmode="numeric" min="0" step="1000" placeholder="上限">
+        </div>
+      </div>
+      <button id="search-clear" class="ghost-btn search-clear hidden" type="button">条件をクリア</button>
+    </form>
+
+    <div id="catalog-status" class="status-box hidden" role="status"></div>
+    <p id="search-count" class="list-count" role="status"></p>
+
+    <div id="home-sections">
+      <section id="recent-section" class="home-section hidden" aria-labelledby="recent-heading">
+        <h2 id="recent-heading" class="section-heading">最近読んだ</h2>
+        <div id="recent-list" class="work-list"></div>
+      </section>
+      <section id="recommended-section" class="home-section hidden" aria-labelledby="recommended-heading">
+        <h2 id="recommended-heading" class="section-heading">おすすめ</h2>
+        <div id="recommended-list" class="work-list"></div>
+      </section>
+      <p id="home-guide" class="home-guide"></p>
     </div>
-    <p id="list-count" class="list-count" role="status"></p>
-    <div id="work-list" class="work-list"></div>
-    <p id="no-results" class="no-results hidden">見つかりませんでした。別の言葉で探してみてください。</p>
+
+    <div id="results-section" class="hidden">
+      <div id="results-list" class="work-list"></div>
+      <p id="no-results" class="no-results hidden">見つかりませんでした。別の言葉で探してみてください。</p>
+      <button id="more-btn" class="ghost-btn more-btn hidden" type="button">もっと見る</button>
+    </div>
+
     <footer class="list-footer">
-      <p>収録作品は著作権の切れた作品のみです。本文は青空文庫の公式XHTML版をもとにしています。各作品の末尾に出典・底本を表示しています。</p>
+      <p>書誌データは青空文庫カタログ（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）をもとにしています。本文は青空文庫（<a href="https://www.aozora.gr.jp/" target="_blank" rel="noopener">https://www.aozora.gr.jp/</a>）のテキストです。文字数は推定値です。</p>
+      <p id="catalog-meta"></p>
+      <p><button type="button" class="ghost-btn theme-toggle" aria-pressed="false">🌙 ダークモード</button></p>
     </footer>
+  </section>
+
+  <!-- お気に入り -->
+  <section id="fav-view" class="hidden">
+    <h2 class="section-heading">お気に入り</h2>
+    <p id="fav-count" class="list-count" role="status"></p>
+    <div id="fav-list" class="work-list"></div>
+    <p id="fav-empty" class="no-results hidden">お気に入りはまだありません。<br>作品カードやリーダー画面の☆をタップすると、ここに追加できます。</p>
   </section>
 
   <!-- リーダー -->
@@ -47,17 +109,21 @@
         <button id="font-inc" class="tool-btn" type="button" aria-label="文字を大きく">A＋</button>
       </div>
       <div class="toolbar-group">
+        <button id="reader-fav-btn" class="tool-btn fav-toggle-btn" type="button" aria-pressed="false" aria-label="お気に入りに追加">☆</button>
         <button id="bookmark-btn" class="tool-btn" type="button" aria-pressed="false">🔖 しおり</button>
         <button id="jump-bookmark-btn" class="tool-btn hidden" type="button">しおりへ</button>
+        <button type="button" class="tool-btn theme-toggle" aria-pressed="false" aria-label="ダークモード切替">🌙</button>
       </div>
     </div>
 
     <article id="reader-article">
       <h2 id="reader-title"></h2>
+      <p id="reader-subtitle" class="reader-subtitle hidden"></p>
       <p id="reader-author" class="reader-author"></p>
       <p id="reader-meta" class="reader-meta"></p>
+      <div id="reader-status" class="status-box hidden" role="status"></div>
       <div id="reader-body" class="reader-body"></div>
-      <footer id="reader-attribution" class="attribution"></footer>
+      <footer id="reader-attribution" class="attribution hidden"></footer>
     </article>
   </section>
 </main>
