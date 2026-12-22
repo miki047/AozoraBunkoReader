@@ -1,0 +1,160 @@
+:root {
+  --bg: #f7f3ea;
+  --surface: #fffdf7;
+  --text: #2b2620;
+  --muted: #7a7163;
+  --accent: #2563a8;
+  --accent-soft: #e3ecf6;
+  --border: #e2d9c8;
+  --shadow: 0 1px 4px rgba(60, 48, 30, 0.08);
+  --reader-font-size: 18px;
+}
+html[data-theme="dark"] {
+  --bg: #17181c;
+  --surface: #202228;
+  --text: #e6e1d5;
+  --muted: #9b9587;
+  --accent: #7db3e8;
+  --accent-soft: #26313f;
+  --border: #34363f;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.hidden { display: none !important; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: var(--accent); z-index: 30; transition: width 0.1s linear;
+}
+
+.app-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.header-title { flex: 1; min-width: 0; }
+.header-title h1 { margin: 0; font-size: 19px; letter-spacing: 0.04em; }
+.header-title p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.icon-btn {
+  flex: none; width: 44px; height: 44px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 18px; cursor: pointer;
+}
+.icon-btn:active { background: var(--accent-soft); }
+
+main { max-width: 680px; margin: 0 auto; padding: 16px 16px 64px; }
+
+/* 一覧 */
+.search-box input {
+  width: 100%; min-height: 48px; padding: 12px 16px;
+  font-size: 16px; /* iOSの自動ズーム防止 */
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px;
+}
+.search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.list-count { color: var(--muted); font-size: 13px; margin: 14px 2px 10px; }
+.work-list { display: grid; gap: 12px; }
+.work-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+}
+.work-card h2 { margin: 0 0 4px; font-size: 20px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+.work-card .author { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.work-card .meta { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.progress-track {
+  height: 6px; border-radius: 3px; background: var(--accent-soft);
+  overflow: hidden; margin-bottom: 6px;
+}
+.progress-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+.progress-label { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+.card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.primary-btn, .ghost-btn {
+  min-height: 48px; padding: 12px 20px; border-radius: 12px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.primary-btn { border: none; background: var(--accent); color: #fff; }
+html[data-theme="dark"] .primary-btn { color: #10131a; }
+.ghost-btn { border: 1px solid var(--border); background: transparent; color: var(--text); }
+.no-results { color: var(--muted); text-align: center; padding: 32px 0; }
+.list-footer { margin-top: 28px; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+
+/* リーダー */
+.reader-toolbar {
+  position: sticky; top: calc(65px + env(safe-area-inset-top)); z-index: 15;
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px; margin-bottom: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.toolbar-group { display: flex; align-items: center; gap: 6px; }
+.tool-btn {
+  min-height: 44px; min-width: 48px; padding: 8px 14px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: transparent; color: var(--text); font-size: 14.5px; cursor: pointer;
+}
+.tool-btn:active { background: var(--accent-soft); }
+.tool-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.font-size-label { font-size: 13px; color: var(--muted); min-width: 42px; text-align: center; }
+
+#reader-article { padding: 12px 4px 0; }
+#reader-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 26px; margin: 12px 0 6px; line-height: 1.4;
+}
+.reader-author { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
+.reader-meta { margin: 0 0 28px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+.reader-body {
+  font-family: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: var(--reader-font-size);
+  line-height: 2.05;
+  letter-spacing: 0.02em;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.reader-body p { margin: 0 0 1.35em; text-indent: 1em; }
+.reader-body p.no-indent { text-indent: 0; }
+.reader-body h3 {
+  font-size: 1.05em; margin: 2.2em 0 1.2em; text-align: center;
+  letter-spacing: 0.4em; font-weight: 600;
+}
+.reader-body .sign {
+  text-indent: 0; text-align: center; margin: 1.6em 0;
+  padding: 14px 10px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); line-height: 1.9;
+}
+.reader-body ruby rt { font-size: 0.52em; color: var(--muted); }
+.reader-body em.boten {
+  font-style: normal;
+  -webkit-text-emphasis: filled sesame;
+  text-emphasis: filled sesame;
+}
+.reader-body .end-mark { text-align: right; text-indent: 0; color: var(--muted); }
+
+.attribution {
+  margin-top: 48px; padding: 18px;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); font-size: 13px; line-height: 1.9; color: var(--muted);
+}
+.attribution h3 { margin: 0 0 8px; font-size: 14px; color: var(--text); }
+.attribution a { color: var(--accent); word-break: break-all; }
+.attribution p { margin: 0 0 6px; }
+
+@media (min-width: 720px) {
+  main { padding-top: 24px; }
+  #reader-article { padding-left: 20px; padding-right: 20px; }
+}
